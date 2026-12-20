@@ -25,7 +25,7 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Act
             container.Register<RealTimeProvider>(Lifestyle.Scoped);
@@ -36,7 +36,7 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.Register<RealTimeProvider>(Lifestyle.Scoped);
 
@@ -52,11 +52,11 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.Register<RealTimeProvider>(Lifestyle.Scoped);
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 container.GetInstance<RealTimeProvider>();
@@ -67,7 +67,7 @@
         public void InstanceProducerLifestyle_ForAScopedRegistration_HasTheExpectedDefaultScopedLifestyle()
         {
             // Arrange
-            var expectedLifestyle = new ThreadScopedLifestyle();
+            var expectedLifestyle = new AsyncScopedLifestyle();
 
             var container = new Container();
             container.Options.DefaultScopedLifestyle = expectedLifestyle;
@@ -89,7 +89,7 @@
             // Arrange
             var container = new Container();
 
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // class RealUserService(IUserRepository)
             container.Register<UserServiceBase, RealUserService>(Lifestyle.Transient);
@@ -106,7 +106,7 @@
 
             // Assert
             AssertThat.ThrowsWithExceptionMessageContains<ActivationException>(
-                "the instance is requested outside the context of an active (Thread Scoped) scope",
+                "the instance is requested outside the context of an active (Async Scoped) scope",
                 action);
         }
 
@@ -116,7 +116,7 @@
             // Arrange
             var container = new Container();
 
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // class RealUserService(IUserRepository)
             container.Register<UserServiceBase, RealUserService>(Lifestyle.Transient);
@@ -193,7 +193,7 @@
         public void ScopedProxyLifestyleCreateRegistration_Always_WrapsTheScopeOfDefaultScopedLifestyle()
         {
             // Arrange
-            var expectedLifestyle = new ThreadScopedLifestyle();
+            var expectedLifestyle = new AsyncScopedLifestyle();
 
             var container = new Container();
 

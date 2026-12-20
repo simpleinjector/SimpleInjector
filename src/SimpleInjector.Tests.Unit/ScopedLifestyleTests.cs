@@ -899,7 +899,7 @@
             // Arrange
             var container = ContainerFactory.New();
 
-            container.Register<ServiceDependingOn<Scope>>(new ThreadScopedLifestyle());
+            container.Register<ServiceDependingOn<Scope>>(new AsyncScopedLifestyle());
 
             // Act
             container.Verify();
@@ -943,9 +943,9 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             Scope injectedScope = container.GetInstance<ServiceDependingOn<Scope>>().Dependency;
@@ -959,9 +959,9 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             var resolvedScope = container.GetInstance<Scope>();
@@ -975,7 +975,7 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Act
             Action action = () => container.GetInstance<ServiceDependingOn<Scope>>();
@@ -989,7 +989,7 @@
         public void Verify_RegistrationDependingOnScopeWithDefaultScopedLifestyleSet_Succeeds()
         {
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.Register<ServiceDependingOn<Scope>>();
 
@@ -1034,9 +1034,7 @@
 
         public sealed class NullScopeProviderLifestyle : ScopedLifestyle
         {
-            public NullScopeProviderLifestyle() : base(nameof(NullScopeProviderLifestyle))
-            {
-            }
+            public NullScopeProviderLifestyle() : base(nameof(NullScopeProviderLifestyle)) { }
 
             protected internal override Func<Scope> CreateCurrentScopeProvider(Container container) => null;
         }
@@ -1045,9 +1043,7 @@
         {
             private readonly Action<DisposablePlugin> disposing;
 
-            public DisposablePlugin()
-            {
-            }
+            public DisposablePlugin() { }
 
             internal DisposablePlugin(Action<DisposablePlugin> disposing)
             {
@@ -1070,9 +1066,7 @@
         {
             private readonly Action<DisposableObject> disposing;
 
-            public DisposableObject()
-            {
-            }
+            public DisposableObject() { }
 
             public DisposableObject(Action<DisposableObject> disposing)
             {

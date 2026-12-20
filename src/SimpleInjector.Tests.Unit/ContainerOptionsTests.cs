@@ -613,7 +613,7 @@
         public void DefaultLifestyle_ChangedMultipleTimesBeforeAnyRegistrations_ChangesThePropertyToTheSetInstance()
         {
             // Arrange
-            var expectedLifestyle = new ThreadScopedLifestyle();
+            var expectedLifestyle = new AsyncScopedLifestyle();
 
             var options = GetContainerOptions();
 
@@ -677,7 +677,7 @@
         public void DefaultScopedLifestyle_ChangedBeforeAnyRegistrations_ChangesThePropertyToTheSetInstance()
         {
             // Arrange
-            var expectedLifestyle = new ThreadScopedLifestyle();
+            var expectedLifestyle = new AsyncScopedLifestyle();
 
             var options = GetContainerOptions();
 
@@ -693,12 +693,12 @@
         public void DefaultScopedLifestyle_ChangedMultipleTimesBeforeAnyRegistrations_ChangesThePropertyToTheSetInstance()
         {
             // Arrange
-            var expectedLifestyle = new ThreadScopedLifestyle();
+            var expectedLifestyle = new AsyncScopedLifestyle();
 
             var options = GetContainerOptions();
 
             // Act
-            options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
             options.DefaultScopedLifestyle = expectedLifestyle;
 
             // Assert
@@ -715,7 +715,7 @@
             container.RegisterInstance<object>("The first registration.");
 
             // Act
-            Action action = () => container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            Action action = () => container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Assert
             AssertThat.ThrowsWithExceptionMessageContains<InvalidOperationException>(

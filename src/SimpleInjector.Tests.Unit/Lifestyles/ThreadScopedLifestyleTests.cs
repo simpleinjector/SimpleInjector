@@ -7,24 +7,23 @@
     using System.Linq.Expressions;
     using System.Reflection;
     using System.Threading.Tasks;
-    using Lifestyles;
     using Microsoft.VisualStudio.TestTools.UnitTesting;
     using SimpleInjector.Advanced;
     using SimpleInjector.Lifestyles;
     using SimpleInjector.Tests.Unit;
 
     [TestClass]
-    public class ThreadScopedLifestyleTests
+    public class AsyncScopedLifestyleTests
     {
         [TestMethod]
-        public void GetInstance_RegistrationUsingThreadScopedLifestyle_Succeeds()
+        public void GetInstance_RegistrationUsingAsyncScopedLifestyle_Succeeds()
         {
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 container.GetInstance<ICommand>();
@@ -32,14 +31,14 @@
         }
 
         [TestMethod]
-        public void GetInstance_RegistrationUsingFuncThreadScopedLifestyle_Succeeds()
+        public void GetInstance_RegistrationUsingFuncAsyncScopedLifestyle_Succeeds()
         {
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand>(() => new ConcreteCommand(), new ThreadScopedLifestyle());
+            container.Register<ICommand>(() => new ConcreteCommand(), new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 container.GetInstance<ICommand>();
@@ -55,7 +54,7 @@
             container.Register<ConcreteCommand>();
 
             // Act
-            using (var scope = ThreadScopedLifestyle.BeginScope(container))
+            using (var scope = AsyncScopedLifestyle.BeginScope(container))
             {
                 container.GetInstance<ConcreteCommand>();
             }
@@ -68,7 +67,7 @@
             var container = new Container();
 
             // Act
-            ThreadScopedLifestyle.BeginScope(container);
+            AsyncScopedLifestyle.BeginScope(container);
         }
 
         [TestMethod]
@@ -77,7 +76,7 @@
             // Arrange
             var container = new Container();
 
-            container.Register(typeof(IGeneric<>), typeof(Generic<>), new ThreadScopedLifestyle());
+            container.Register(typeof(IGeneric<>), typeof(Generic<>), new AsyncScopedLifestyle());
 
             container.Register<ClassDependingOn<IGeneric<int>>>();
 
@@ -91,11 +90,11 @@
             // Arrange
             var container = new Container();
 
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
-            using (var outerScope = ThreadScopedLifestyle.BeginScope(container))
+            using (var outerScope = AsyncScopedLifestyle.BeginScope(container))
             {
-                using (var innerScope = ThreadScopedLifestyle.BeginScope(container))
+                using (var innerScope = AsyncScopedLifestyle.BeginScope(container))
                 {
                     Assert.IsFalse(object.ReferenceEquals(outerScope, innerScope), "Test setup failed.");
 
@@ -114,7 +113,7 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
             try
             {
@@ -127,8 +126,8 @@
             catch (ActivationException ex)
             {
                 AssertThat.ExceptionMessageContains(@"
-                    ConcreteCommand is registered using the 'Thread Scoped' lifestyle, but the instance is
-                    requested outside the context of an active (Thread Scoped) scope."
+                    ConcreteCommand is registered using the 'Async Scoped' lifestyle, but the instance is
+                    requested outside the context of an active (Async Scoped) scope."
                     .TrimInside(),
                     ex);
             }
@@ -140,9 +139,9 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 var actualInstance = container.GetInstance<ICommand>();
@@ -158,9 +157,9 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 var firstInstance = container.GetInstance<ICommand>();
@@ -177,14 +176,14 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 var firstInstance = container.GetInstance<ICommand>();
 
-                using (ThreadScopedLifestyle.BeginScope(container))
+                using (AsyncScopedLifestyle.BeginScope(container))
                 {
                     var secondInstance = container.GetInstance<ICommand>();
 
@@ -200,14 +199,14 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 var firstInstance = container.GetInstance<ICommand>();
 
-                using (ThreadScopedLifestyle.BeginScope(container))
+                using (AsyncScopedLifestyle.BeginScope(container))
                 {
                     container.GetInstance<ICommand>();
                 }
@@ -225,12 +224,12 @@
             // Arrange
             var container = new Container();
 
-            container.Register<DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<DisposableCommand>(new AsyncScopedLifestyle());
 
             DisposableCommand command;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command = container.GetInstance<DisposableCommand>();
             }
@@ -252,7 +251,7 @@
             DisposableCommand command;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command = container.GetInstance<DisposableCommand>();
             }
@@ -270,7 +269,7 @@
             var container = new Container();
             container.Options.EnableAutoVerification = false;
 
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             // Transient
             container.Register<DisposableCommand>();
@@ -287,7 +286,7 @@
             DisposableCommand command;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command = container.GetInstance<DisposableCommand>();
             }
@@ -305,7 +304,7 @@
 
             IDisposable invalidArgument = null;
 
-            using (var scope = ThreadScopedLifestyle.BeginScope(container))
+            using (var scope = AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 Action action = () => scope.RegisterForDisposal(invalidArgument);
@@ -323,7 +322,7 @@
 
             IAsyncDisposable invalidArgument = null;
 
-            using (var scope = ThreadScopedLifestyle.BeginScope(container))
+            using (var scope = AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 Action action = () => scope.RegisterForDisposal(invalidArgument);
@@ -339,12 +338,12 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, DisposableCommand>(new AsyncScopedLifestyle());
 
             DisposableCommand command;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command = container.GetInstance<ICommand>() as DisposableCommand;
             }
@@ -359,10 +358,10 @@
             // Arrange
             var container = new Container();
 
-            container.Register<DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<DisposableCommand>(new AsyncScopedLifestyle());
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 var command = container.GetInstance<DisposableCommand>();
 
@@ -382,7 +381,7 @@
             DisposableCommand singleton;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 singleton = container.GetInstance<DisposableCommand>();
             }
@@ -397,12 +396,12 @@
             // Arrange
             var container = new Container();
 
-            container.Register<DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<DisposableCommand>(new AsyncScopedLifestyle());
 
             DisposableCommand instanceToDispose;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 instanceToDispose = container.GetInstance<DisposableCommand>();
             }
@@ -417,12 +416,12 @@
             // Arrange
             var container = new Container();
 
-            container.Register<IDisposable, DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<IDisposable, DisposableCommand>(new AsyncScopedLifestyle());
 
             DisposableCommand instanceToDispose;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 instanceToDispose = container.GetInstance<IDisposable>() as DisposableCommand;
             }
@@ -437,12 +436,12 @@
             // Arrange
             var container = new Container();
 
-            container.Register<DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<DisposableCommand>(new AsyncScopedLifestyle());
 
             DisposableCommand command;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command = container.GetInstance<DisposableCommand>();
 
@@ -459,7 +458,7 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.Register<DisposableCommandWithOverriddenEquality1>(Lifestyle.Scoped);
             container.Register<DisposableCommandWithOverriddenEquality2>(Lifestyle.Scoped);
@@ -469,7 +468,7 @@
             DisposableCommandWithOverriddenEquality2 command2;
 
             // Act
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 command1 = container.GetInstance<DisposableCommandWithOverriddenEquality1>();
                 command2 = container.GetInstance<DisposableCommandWithOverriddenEquality2>();
@@ -502,7 +501,7 @@
             try
             {
                 // Act
-                container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+                container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
                 // Assert
                 Assert.Fail("Exception expected.");
@@ -518,7 +517,7 @@
         public void BeginLifetimeScope_WithNullArgument_ThrowsExpectedException()
         {
             // Act
-            Action action = () => ThreadScopedLifestyle.BeginScope(null);
+            Action action = () => AsyncScopedLifestyle.BeginScope(null);
 
             // Assert
             AssertThat.Throws<ArgumentNullException>(action);
@@ -532,7 +531,7 @@
             // Arrange
             var container = new Container();
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             Task.Factory.StartNew(() => scope.Dispose()).Wait();
@@ -544,7 +543,7 @@
             // Arrange
             var container = new Container();
 
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             container.Register<ICommand, DisposableCommand>(lifestyle);
 
@@ -565,7 +564,7 @@
 
             var container = new Container();
 
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             container.Register<DisposableCommand, DisposableCommand>(lifestyle);
 
@@ -574,7 +573,7 @@
                 lifestyle.WhenScopeEnds(container, () => { actionCallCount++; });
             });
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 container.GetInstance<DisposableCommand>();
 
@@ -596,14 +595,14 @@
 
             container.Register<DisposableCommand>();
 
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             container.RegisterInitializer<DisposableCommand>(command =>
             {
                 lifestyle.RegisterForDisposal(container, command);
             });
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 transientInstanceToDispose = container.GetInstance<DisposableCommand>();
 
@@ -618,7 +617,7 @@
         public void WhenScopeEnds_NullContainerArgument_ThrowsException()
         {
             // Arrange
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             // Act
             Action action = () => lifestyle.WhenScopeEnds(null, () => { });
@@ -631,7 +630,7 @@
         public void WhenScopeEnds_NullActionArgument_ThrowsException()
         {
             // Arrange
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             // Act
             Action action = () => lifestyle.WhenScopeEnds(new Container(), null);
@@ -644,7 +643,7 @@
         public void WhenScopeEnds_CalledOutOfTheContextOfALifetimeScope_ThrowsException()
         {
             // Arrange
-            var lifestyle = new ThreadScopedLifestyle();
+            var lifestyle = new AsyncScopedLifestyle();
 
             var container = new Container();
 
@@ -661,7 +660,7 @@
             catch (InvalidOperationException ex)
             {
                 Assert.IsTrue(ex.Message.Contains(
-                    "This method can only be called within the context of an active (Thread Scoped) scope."),
+                    "This method can only be called within the context of an active (Async Scoped) scope."),
                     "Actual: " + ex.Message);
             }
         }
@@ -680,7 +679,7 @@
             var actualOrderOfDisposal = new List<Type>();
 
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Outer, Middle and Inner all depend on Func<object> and call it when disposed.
             // This way we can check in which order the instances are disposed.
@@ -693,7 +692,7 @@
             container.Register<Inner>(Lifestyle.Scoped);
             container.Register<Outer>(Lifestyle.Scoped);
 
-            Scope scope = ThreadScopedLifestyle.BeginScope(container);
+            Scope scope = AsyncScopedLifestyle.BeginScope(container);
 
             try
             {
@@ -731,7 +730,7 @@
             var actualOrderOfDisposal = new List<Type>();
 
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Allow PropertyDependency to be injected as property on Inner
             container.Options.PropertySelectionBehavior = new InjectProperties<ImportAttribute>();
@@ -748,7 +747,7 @@
             container.Register<Inner>(Lifestyle.Scoped);
 
             // Act
-            Scope scope = ThreadScopedLifestyle.BeginScope(container);
+            Scope scope = AsyncScopedLifestyle.BeginScope(container);
 
             try
             {
@@ -778,15 +777,15 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, DisposableCommand>(new AsyncScopedLifestyle());
 
             container.Register<ClassDependingOn<ICommand>>();
 
             // This registration can be optimized to prevent ICommand from being requested more than once from
-            // the ThreadScopedLifestyleRegistration.GetInstance
+            // the AsyncScopedLifestyleRegistration.GetInstance
             container.Register<ClassDependingOn<ClassDependingOn<ICommand>, ClassDependingOn<ICommand>>>();
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 var instance =
@@ -800,13 +799,13 @@
             // Arrange
             var container = new Container();
 
-            container.Register<ICommand, ConcreteCommand>(new ThreadScopedLifestyle());
+            container.Register<ICommand, ConcreteCommand>(new AsyncScopedLifestyle());
 
             var factory = Expression.Lambda<Func<ICommand>>(
                 container.GetRegistration(typeof(ICommand)).BuildExpression())
                 .Compile();
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 // Act
                 factory();
@@ -818,15 +817,15 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             var instanceToDispose = new DisposableCommand();
 
-            using (var outerScope = ThreadScopedLifestyle.BeginScope(container))
+            using (var outerScope = AsyncScopedLifestyle.BeginScope(container))
             {
-                var middleScope = ThreadScopedLifestyle.BeginScope(container);
+                var middleScope = AsyncScopedLifestyle.BeginScope(container);
 
-                var innerScope = ThreadScopedLifestyle.BeginScope(container);
+                var innerScope = AsyncScopedLifestyle.BeginScope(container);
 
                 middleScope.Dispose();
 
@@ -850,15 +849,15 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             var instanceToDispose = new DisposableCommand();
 
-            using (Scope outerScope = ThreadScopedLifestyle.BeginScope(container))
+            using (Scope outerScope = AsyncScopedLifestyle.BeginScope(container))
             {
-                Scope middleScope = ThreadScopedLifestyle.BeginScope(container);
+                Scope middleScope = AsyncScopedLifestyle.BeginScope(container);
 
-                Scope innerScope = ThreadScopedLifestyle.BeginScope(container);
+                Scope innerScope = AsyncScopedLifestyle.BeginScope(container);
 
                 middleScope.Dispose();
                 innerScope.Dispose();
@@ -877,17 +876,17 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             var instanceToDispose = new DisposableCommand();
 
-            using (var outerScope = ThreadScopedLifestyle.BeginScope(container))
+            using (var outerScope = AsyncScopedLifestyle.BeginScope(container))
             {
-                var outerMiddleScope = ThreadScopedLifestyle.BeginScope(container);
+                var outerMiddleScope = AsyncScopedLifestyle.BeginScope(container);
 
-                var innerMiddleScope = ThreadScopedLifestyle.BeginScope(container);
+                var innerMiddleScope = AsyncScopedLifestyle.BeginScope(container);
 
-                var innerScope = ThreadScopedLifestyle.BeginScope(container);
+                var innerScope = AsyncScopedLifestyle.BeginScope(container);
 
                 // This will cause GetCurrentLifetimeScope to become outerScope.
                 outerMiddleScope.Dispose();
@@ -910,13 +909,13 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             var instanceToDispose = new DisposableCommand();
 
-            container.Register<DisposableCommand>(new ThreadScopedLifestyle());
+            container.Register<DisposableCommand>(new AsyncScopedLifestyle());
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 var command = container.GetInstance<DisposableCommand>();
 

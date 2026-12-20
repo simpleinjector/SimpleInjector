@@ -1691,7 +1691,7 @@
             // Arrange
             var container = new Container();
 
-            container.Register<IUserRepository, SqlUserRepository>(new ThreadScopedLifestyle());
+            container.Register<IUserRepository, SqlUserRepository>(new AsyncScopedLifestyle());
 
             container.Collection.Register<ILogger>(new[]
             {
@@ -1708,7 +1708,7 @@
             {
                 while (true)
                 {
-                    using (ThreadScopedLifestyle.BeginScope(container))
+                    using (AsyncScopedLifestyle.BeginScope(container))
                     {
                         if (!enumerator.MoveNext())
                         {

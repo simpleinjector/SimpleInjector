@@ -24,11 +24,11 @@
 
             var container = new Container();
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register<IUserRepository, DisposableUserRepository>(lifestyle);
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             instanceToDispose = (DisposableUserRepository)container.GetInstance<IUserRepository>();
 
@@ -50,11 +50,11 @@
 
             var container = new Container();
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register<IUserRepository, DisposableUserRepository>(lifestyle);
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             instanceToDispose1 = (DisposableUserRepository)container.GetInstance<IUserRepository>();
             instanceToDispose2 = (DisposableUserRepository)container.GetInstance<IUserRepository>();
@@ -76,11 +76,11 @@
 
             var container = ContainerFactory.New();
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register<IUserRepository, DisposableUserRepository>(Lifestyle.Transient);
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             instanceToDispose = (DisposableUserRepository)container.GetInstance<IUserRepository>();
 
@@ -102,14 +102,14 @@
             // Call to EnableTransientDisposal is needed in case open-generic.
             DisposableTransientLifestyle.EnableForContainer(container);
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             // NOTE: Open-generic types are special, because they are resolved through unregistered type
             // resolution. This test will fail if the DisposableTransientLifestyle registers the initializer
             // lazily.
             container.Register(typeof(IValidator<>), typeof(DisposableValidator<>), lifestyle);
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             instanceToDispose = (DisposableValidator<object>)container.GetInstance<IValidator<object>>();
 
@@ -125,11 +125,11 @@
         {
             // Arrange
             const string ExpectedExceptionMessage =
-                "This method can only be called within the context of an active (Thread Scoped) scope.";
+                "This method can only be called within the context of an active (Async Scoped) scope.";
 
             var container = new Container();
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register<IUserRepository, DisposableUserRepository>(lifestyle);
 
@@ -158,11 +158,11 @@
             DisposableTransientLifestyle.EnableForContainer(container);
             DisposableTransientLifestyle.EnableForContainer(container);
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register<IUserRepository, DisposableUserRepository>(lifestyle);
 
-            var scope = ThreadScopedLifestyle.BeginScope(container);
+            var scope = AsyncScopedLifestyle.BeginScope(container);
 
             instanceToDispose = (DisposableUserRepository)container.GetInstance<IUserRepository>();
 
@@ -181,7 +181,7 @@
             // Arrange
             var container = new Container();
 
-            var lifestyle = new DisposableTransientLifestyle(new ThreadScopedLifestyle());
+            var lifestyle = new DisposableTransientLifestyle(new AsyncScopedLifestyle());
 
             container.Register(typeof(IValidator<>), typeof(DisposableValidator<>), lifestyle);
 
