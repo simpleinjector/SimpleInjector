@@ -88,7 +88,7 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.AllowResolvingLazyFactories();
 
@@ -106,7 +106,7 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.AllowResolvingLazyFactories();
 
@@ -119,7 +119,7 @@
 
             // Assert
             AssertThat.ThrowsWithExceptionMessageContains<DiagnosticVerificationException>(
-                "ServiceDependingOn<Lazy<ILogger>> (Singleton) depends on Lazy<ILogger> (Thread Scoped)",
+                "ServiceDependingOn<Lazy<ILogger>> (Singleton) depends on Lazy<ILogger> (Async Scoped)",
                 action);
         }
 

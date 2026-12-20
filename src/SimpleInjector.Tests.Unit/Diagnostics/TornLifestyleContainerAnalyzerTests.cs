@@ -154,8 +154,8 @@
             // Arrange
             var container = new Container();
 
-            container.Register<IFoo, FooBar>(new ThreadScopedLifestyle());
-            container.Register<IBar, FooBar>(new ThreadScopedLifestyle());
+            container.Register<IFoo, FooBar>(new AsyncScopedLifestyle());
+            container.Register<IBar, FooBar>(new AsyncScopedLifestyle());
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -173,9 +173,9 @@
             var container = new Container();
 
             container.AddRegistration(typeof(IFoo),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
             container.AddRegistration(typeof(IBar),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -197,9 +197,9 @@
             var container = new Container();
 
             container.AddRegistration(typeof(IFoo),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
             container.AddRegistration(typeof(IBar),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -221,9 +221,9 @@
             var container = new Container();
 
             container.AddRegistration(typeof(IFoo),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
             container.AddRegistration(typeof(IBar),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -408,7 +408,7 @@
             var container = new Container();
 
             container.Register<IFoo, FooBar>(Lifestyle.Singleton);
-            container.Register<IBar, FooBar>(new ThreadScopedLifestyle());
+            container.Register<IBar, FooBar>(new AsyncScopedLifestyle());
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -429,7 +429,7 @@
             container.AddRegistration(typeof(IFoo),
                 Lifestyle.Singleton.CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
             container.AddRegistration(typeof(IBar),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
 
             container.Verify(VerificationOption.VerifyOnly);
 
@@ -492,7 +492,7 @@
             container.AddRegistration(typeof(IFoo),
                 Lifestyle.Singleton.CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
             container.AddRegistration(typeof(IBar),
-                new ThreadScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
+                new AsyncScopedLifestyle().CreateRegistrationInternal(typeof(FooBar), container, preventTornLifestyles: false));
 
             container.Verify(VerificationOption.VerifyOnly);
 

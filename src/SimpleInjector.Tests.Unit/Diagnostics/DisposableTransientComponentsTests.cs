@@ -166,7 +166,7 @@
             // Arrange
             var container = new Container();
 
-            container.Register<IPlugin, DisposablePlugin>(new ThreadScopedLifestyle());
+            container.Register<IPlugin, DisposablePlugin>(new AsyncScopedLifestyle());
 
             container.Verify();
 

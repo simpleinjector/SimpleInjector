@@ -2230,14 +2230,14 @@
         {
             // Arrange
             var container = new Container();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             var consoleProducer = Lifestyle.Scoped.CreateProducer<ILogger, ConsoleLogger>(container);
             var nullProducer = Lifestyle.Scoped.CreateProducer<ILogger, NullLogger>(container);
 
             container.RegisterDecorator<ILogger, LoggerDecorator>(Lifestyle.Scoped);
 
-            using (ThreadScopedLifestyle.BeginScope(container))
+            using (AsyncScopedLifestyle.BeginScope(container))
             {
                 var consoleDecorator = (LoggerDecorator)consoleProducer.GetInstance();
                 var nullDecorator = (LoggerDecorator)nullProducer.GetInstance();

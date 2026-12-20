@@ -97,18 +97,18 @@
         {
             // Arrange
             string expectedMessage1 = @"
-                The registration for IFoo (Thread Scoped) maps to the same implementation (FooBar) as the
+                The registration for IFoo (Async Scoped) maps to the same implementation (FooBar) as the
                 registrations for IFooExt (Singleton) and IBarExt (Singleton) do"
                 .TrimInside();
 
             string expectedMessage2 = @"
                 The registration for IFooExt (Singleton) maps to the same implementation (FooBar) as the
-                registrations for IFoo (Thread Scoped) and IBar (Thread Scoped) do"
+                registrations for IFoo (Async Scoped) and IBar (Async Scoped) do"
                 .TrimInside();
 
             var container = new Container();
 
-            var transientFooBar = new ThreadScopedLifestyle().CreateRegistration<FooBar>(container);
+            var transientFooBar = new AsyncScopedLifestyle().CreateRegistration<FooBar>(container);
             var singletonFooBar = Lifestyle.Singleton.CreateRegistration<FooBar>(container);
 
             container.AddRegistration(typeof(IFoo), transientFooBar);
@@ -136,13 +136,13 @@
             // Arrange
             string expectedMessage = @"
                 The registration for IFoo (Transient) maps to the same implementation (FooBar) as the
-                registrations for IBar (Thread Scoped) and IFooExt (Singleton) do"
+                registrations for IBar (Async Scoped) and IFooExt (Singleton) do"
                 .TrimInside();
 
             var container = new Container();
 
             container.Register<IFoo, FooBar>(Lifestyle.Transient);
-            container.Register<IBar, FooBar>(new ThreadScopedLifestyle());
+            container.Register<IBar, FooBar>(new AsyncScopedLifestyle());
             container.Register<IFooExt, FooBar>(Lifestyle.Singleton);
 
             container.Verify(VerificationOption.VerifyOnly);
@@ -163,8 +163,8 @@
             // Arrange
             var container = new Container();
 
-            var scopedFooBar1 = new ThreadScopedLifestyle().CreateRegistration<FooBar>(container);
-            var scopedFooBar2 = new ThreadScopedLifestyle().CreateRegistration<FooBar>(container);
+            var scopedFooBar1 = new AsyncScopedLifestyle().CreateRegistration<FooBar>(container);
+            var scopedFooBar2 = new AsyncScopedLifestyle().CreateRegistration<FooBar>(container);
 
             container.AddRegistration(typeof(IFoo), scopedFooBar1);
             container.AddRegistration(typeof(IBar), scopedFooBar1);
@@ -190,8 +190,8 @@
             // Arrange
             var container = new Container();
 
-            container.Register<IFoo, FooBar>(new ThreadScopedLifestyle());
-            container.Register<IBar, FooBar>(new ThreadScopedLifestyle());
+            container.Register<IFoo, FooBar>(new AsyncScopedLifestyle());
+            container.Register<IBar, FooBar>(new AsyncScopedLifestyle());
 
             container.Verify(VerificationOption.VerifyOnly);
 

@@ -899,7 +899,7 @@
             // Arrange
             var container = ContainerFactory.New();
 
-            container.Register<ServiceDependingOn<Scope>>(new ThreadScopedLifestyle());
+            container.Register<ServiceDependingOn<Scope>>(new AsyncScopedLifestyle());
 
             // Act
             container.Verify();
@@ -943,9 +943,9 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             Scope injectedScope = container.GetInstance<ServiceDependingOn<Scope>>().Dependency;
@@ -959,9 +959,9 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             var resolvedScope = container.GetInstance<Scope>();
@@ -976,7 +976,7 @@
             // Arrange
             var container = ContainerFactory.New();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             Action action = () => container.GetInstance<ServiceDependingOn<Scope>>();
@@ -996,7 +996,7 @@
             // Arrange
             var container = ContainerFactory.New();
 
-            Scope activeScope = ThreadScopedLifestyle.BeginScope(container);
+            Scope activeScope = AsyncScopedLifestyle.BeginScope(container);
 
             // Act
             Action action = () => container.GetInstance<Scope>();
@@ -1029,7 +1029,7 @@
         {
             // Arrange
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             // Act
             Action action = () => container.GetInstance<ServiceDependingOn<Scope>>();
@@ -1043,7 +1043,7 @@
         public void Verify_RegistrationDependingOnScopeWithDefaultScopedLifestyleSet_Succeeds()
         {
             var container = ContainerFactory.New();
-            container.Options.DefaultScopedLifestyle = new ThreadScopedLifestyle();
+            container.Options.DefaultScopedLifestyle = new AsyncScopedLifestyle();
 
             container.Register<ServiceDependingOn<Scope>>();
 
