@@ -191,7 +191,10 @@ namespace SimpleInjector
         /// Transient.
         /// </para>
         /// </example>
-        [Obsolete("Use Lifestyle.Scoped instead. Will be removed in version 6.0.", error: true)]
+        [Obsolete(
+            "Use Lifestyle.Scoped instead. " +
+            "Please see https://simpleinjector.org/create-hybrid-obsolete for more information. " +
+            "Will be removed in version 6.0.", error: true)]
         public static Lifestyle CreateHybrid(ScopedLifestyle defaultLifestyle, Lifestyle fallbackLifestyle)
         {
             Requires.IsNotNull(defaultLifestyle, nameof(defaultLifestyle));
@@ -250,7 +253,10 @@ namespace SimpleInjector
         /// Transient.
         /// </para>
         /// </example>
-        [Obsolete("Use Lifestyle.Scoped instead. Will be removed in version 6.0.", error: true)]
+        [Obsolete(
+            "Use Lifestyle.Scoped instead. " +
+            "Please see https://simpleinjector.org/create-hybrid-obsolete for more information. " +
+            "Will be removed in version 6.0.", error: true)]
         public static ScopedLifestyle CreateHybrid(
             ScopedLifestyle defaultLifestyle, ScopedLifestyle fallbackLifestyle)
         {
@@ -316,7 +322,10 @@ namespace SimpleInjector
         /// Transient.
         /// </para>
         /// </example>
-        [Obsolete("Use Lifestyle.Scoped instead. Will be removed in version 6.0.", error: true)]
+        [Obsolete(
+            "Use Lifestyle.Scoped instead. " +
+            "Please see https://simpleinjector.org/create-hybrid-obsolete for more information. " +
+            "Will be removed in version 6.0.", error: true)]
         public static Lifestyle CreateHybrid(
             Func<bool> lifestyleSelector, Lifestyle trueLifestyle, Lifestyle falseLifestyle)
         {
@@ -362,7 +371,10 @@ namespace SimpleInjector
         /// container.Register<ICustomerRepository, SqlCustomerRepository>(mixedScopeLifestyle);
         /// ]]></code>
         /// </example>
-        [Obsolete("Use Lifestyle.Scoped instead. Will be removed in version 6.0.", error: true)]
+        [Obsolete(
+            "Use Lifestyle.Scoped instead. " +
+            "Please see https://simpleinjector.org/create-hybrid-obsolete for more information. " +
+            "Will be removed in version 6.0.", error: true)]
         public static ScopedLifestyle CreateHybrid(
             Func<bool> lifestyleSelector, ScopedLifestyle trueLifestyle, ScopedLifestyle falseLifestyle)
         {
@@ -438,6 +450,7 @@ namespace SimpleInjector
         /// </example>
         [Obsolete(
             "Use Lifestyle.Scope instead, or implement the caching outside the container pipeline. " +
+            "Please see https://simpleinjector.org/create-hybrid-obsolete for more information. " +
             "Will be removed in version 6.0.", error: true)]
         public static Lifestyle CreateCustom(string name, CreateLifestyleApplier lifestyleApplierFactory)
         {
@@ -456,7 +469,7 @@ namespace SimpleInjector
         /// <b>IMPORTANT:</b> <see cref="InstanceProducer"/> function as a mini-container for a single
         /// registration. Creation and use of InstanceProducers has a big performance and memory overhead.
         /// Prefer creating a single InstanceProducer for a given registration, and cache that instance if
-        /// nessesary, rather than multiple or an infinite number of InstanceProducers. Created
+        /// necessary, rather than multiple or an infinite number of InstanceProducers. Created
         /// InstanceProducers also integrate in the verification process, which can cause Simple Injector to
         /// give verification warnings when it finds multiple InstanceProducers for the same implementation
         /// type.
@@ -484,7 +497,7 @@ namespace SimpleInjector
         /// <b>IMPORTANT:</b> <see cref="InstanceProducer"/> function as a mini-container for a single
         /// registration. Creation and use of InstanceProducers has a big performance and memory overhead.
         /// Prefer creating a single InstanceProducer for a given registration, and cache that instance if
-        /// nessesary, rather than multiple or an infinite number of InstanceProducers. Created
+        /// necessary, rather than multiple or an infinite number of InstanceProducers. Created
         /// InstanceProducers also integrate in the verification process, which can cause Simple Injector to
         /// give verification warnings when it finds multiple InstanceProducers for the same implementation
         /// type.
@@ -519,7 +532,7 @@ namespace SimpleInjector
         /// <b>IMPORTANT:</b> <see cref="InstanceProducer"/> function as a mini-container for a single
         /// registration. Creation and use of InstanceProducers has a big performance and memory overhead.
         /// Prefer creating a single InstanceProducer for a given registration, and cache that instance if
-        /// nessesary, rather than multiple or an infinite number of InstanceProducers. Created
+        /// necessary, rather than multiple or an infinite number of InstanceProducers. Created
         /// InstanceProducers also integrate in the verification process, which can cause Simple Injector to
         /// give verification warnings when it finds multiple InstanceProducers for the same implementation
         /// type.
@@ -550,7 +563,7 @@ namespace SimpleInjector
         /// <b>IMPORTANT:</b> <see cref="InstanceProducer"/> function as a mini-container for a single
         /// registration. Creation and use of InstanceProducers has a big performance and memory overhead.
         /// Prefer creating a single InstanceProducer for a given registration, and cache that instance if
-        /// nessesary, rather than multiple or an infinite number of InstanceProducers. Created
+        /// necessary, rather than multiple or an infinite number of InstanceProducers. Created
         /// InstanceProducers also integrate in the verification process, which can cause Simple Injector to
         /// give verification warnings when it finds multiple InstanceProducers for the same implementation
         /// type.
