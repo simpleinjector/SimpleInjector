@@ -177,7 +177,9 @@
                 ? lastPart.Substring(0, lastPart.Length - 1) // Everything until the closing dot
                 : lastPart.Substring(0, lastPart.IndexOf(" ") - 1); // Everything before the first space
 
-            return Version.Parse(versionText);
+            if (Version.TryParse(versionText, out var version)) return version;
+
+            throw new FormatException($"'{versionText}' can not be parsed to a version.");
         }
 
         private static Version GetAssemblyVersion(MemberInfo member)
