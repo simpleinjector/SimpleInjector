@@ -46,10 +46,7 @@ namespace SimpleInjector.Lifestyles
     /// }
     /// ]]></code>
     /// </example>
-    [Obsolete(
-        "Use AsyncScopedLifestyle instead. " +
-        "Will be treated as an error from version 6.0. " +
-        "Will be removed in version 7.0", error: false)]
+    [Obsolete("Use AsyncScopedLifestyle instead. Will be removed in version 7.0.", error: true)]
     public class ThreadScopedLifestyle : ScopedLifestyle
     {
         private static readonly object ManagerKey = new();
