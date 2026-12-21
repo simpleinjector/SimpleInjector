@@ -209,7 +209,7 @@ namespace SimpleInjector
             }
         }
 
-        // This method should only be called by the Lifestyle base class and the HybridRegistration.
+        // This method should only be called by the Lifestyle base class.
         internal virtual void SetParameterOverrides(IEnumerable<OverriddenParameter> overrides)
         {
             this.overriddenParameters =

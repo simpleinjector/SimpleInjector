@@ -333,36 +333,6 @@
         }
 
         [TestMethod]
-        public void GetInstance_ForHybridLifestyledRegistration_CallsInstanceCreated()
-        {
-            // Arrange
-            var actualContexts = new List<InstanceInitializationData>();
-
-            var container = ContainerFactory.New();
-
-            var hybrid = Lifestyle.CreateHybrid(() => true, Lifestyle.Transient, Lifestyle.Singleton);
-
-            container.Register<RealTimeProvider, RealTimeProvider>(hybrid);
-
-            container.RegisterInitializer(actualContexts.Add, TruePredicate);
-
-            // Act
-            container.GetInstance<RealTimeProvider>();
-
-            // Assert
-            Assert.AreEqual(2, actualContexts.Count,
-                "Both the singleton and transient instance should have been triggered.");
-
-            // Act
-            actualContexts.Clear();
-
-            container.GetInstance<RealTimeProvider>();
-
-            // Assert
-            Assert.AreEqual(1, actualContexts.Count, "A transient should have been created.");
-        }
-
-        [TestMethod]
         public void GetInstance_ForCustomLifestyledRegistration_CallsInstanceCreated()
         {
             // Arrange
@@ -370,8 +340,7 @@
 
             var container = ContainerFactory.New();
 
-            var custom =
-                Lifestyle.CreateCustom("Custom", transientInstanceCreator => transientInstanceCreator);
+            var custom = new CustomLifestyle();
 
             container.Register<RealTimeProvider, RealTimeProvider>(custom);
 
@@ -452,6 +421,22 @@
             var registration = new ExpressionRegistration(Expression.Constant(null), new Container());
 
             return new InitializerContext(registration);
+        }
+
+        internal sealed class CustomLifestyle() : Lifestyle("Custom")
+        {
+            public override int Length => Transient.Length;
+
+            protected internal override Registration CreateRegistrationCore(Type concreteType, Container container)
+            {
+                return Lifestyle.Transient.CreateRegistration(concreteType, container); ;
+            }
+
+            protected internal override Registration CreateRegistrationCore<TService>(
+                Func<TService> instanceCreator, Container container)
+            {
+                return Lifestyle.Transient.CreateRegistration(instanceCreator, container);
+            }
         }
     }
 }

@@ -1197,106 +1197,6 @@
         }
 
         [TestMethod]
-        public void HybridLifestyleRegistration_WithDecorator_DecoratesTheInstance()
-        {
-            // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => true, Lifestyle.Transient, Lifestyle.Singleton);
-
-            var container = ContainerFactory.New();
-
-            container.Register<ICommandHandler<RealCommand>, StubCommandHandler>(hybrid);
-
-            container.RegisterDecorator(typeof(ICommandHandler<>), typeof(RealCommandHandlerDecorator));
-
-            // Act
-            var handler = container.GetInstance<ICommandHandler<RealCommand>>();
-
-            // Assert
-            AssertThat.IsInstanceOfType(typeof(RealCommandHandlerDecorator), handler);
-        }
-
-        [TestMethod]
-        public void HybridLifestyleRegistration_WithTransientDecorator_AppliesTransientDecorator()
-        {
-            // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => false, Lifestyle.Singleton, Lifestyle.Singleton);
-
-            var container = ContainerFactory.New();
-
-            container.Register<ICommandHandler<RealCommand>, StubCommandHandler>(hybrid);
-
-            container.RegisterDecorator(typeof(ICommandHandler<>), typeof(RealCommandHandlerDecorator));
-
-            // Act
-            var handler1 = container.GetInstance<ICommandHandler<RealCommand>>();
-            var handler2 = container.GetInstance<ICommandHandler<RealCommand>>();
-
-            // Assert
-            Assert.IsFalse(object.ReferenceEquals(handler1, handler2), "Decorator should be transient.");
-        }
-
-        [TestMethod]
-        public void HybridLifestyleRegistration_WithTransientDecorator_DoesNotApplyDecoratorMultipleTimes()
-        {
-            // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => false, Lifestyle.Singleton, Lifestyle.Singleton);
-
-            var container = ContainerFactory.New();
-
-            container.Register<ICommandHandler<RealCommand>, StubCommandHandler>(hybrid);
-
-            container.RegisterDecorator(typeof(ICommandHandler<>), typeof(RealCommandHandlerDecorator));
-
-            // Act
-            var handler = (RealCommandHandlerDecorator)container.GetInstance<ICommandHandler<RealCommand>>();
-
-            // Assert
-            AssertThat.IsInstanceOfType(typeof(StubCommandHandler), handler.Decorated);
-        }
-
-        [TestMethod]
-        public void HybridLifestyleRegistration_WithTransientDecorator_LeavesTheLifestyleInTact1()
-        {
-            // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => false, Lifestyle.Singleton, Lifestyle.Singleton);
-
-            var container = ContainerFactory.New();
-
-            container.Register<ICommandHandler<RealCommand>, StubCommandHandler>(hybrid);
-
-            container.RegisterDecorator(typeof(ICommandHandler<>), typeof(RealCommandHandlerDecorator));
-
-            // Act
-            var handler1 = (RealCommandHandlerDecorator)container.GetInstance<ICommandHandler<RealCommand>>();
-            var handler2 = (RealCommandHandlerDecorator)container.GetInstance<ICommandHandler<RealCommand>>();
-
-            // Assert
-            Assert.IsTrue(object.ReferenceEquals(handler1.Decorated, handler2.Decorated),
-                "The wrapped instance should have the expected lifestyle (singleton in this case).");
-        }
-
-        [TestMethod]
-        public void HybridLifestyleRegistration_WithTransientDecorator_LeavesTheLifestyleInTact2()
-        {
-            // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => false, Lifestyle.Transient, Lifestyle.Transient);
-
-            var container = ContainerFactory.New();
-
-            container.Register<ICommandHandler<RealCommand>, StubCommandHandler>(hybrid);
-
-            container.RegisterDecorator(typeof(ICommandHandler<>), typeof(RealCommandHandlerDecorator));
-
-            // Act
-            var handler1 = (RealCommandHandlerDecorator)container.GetInstance<ICommandHandler<RealCommand>>();
-            var handler2 = (RealCommandHandlerDecorator)container.GetInstance<ICommandHandler<RealCommand>>();
-
-            // Assert
-            Assert.IsFalse(object.ReferenceEquals(handler1.Decorated, handler2.Decorated),
-                "The wrapped instance should have the expected lifestyle (transient in this case).");
-        }
-
-        [TestMethod]
         public void GetRegistration_TransientInstanceDecoratedWithTransientDecorator_ContainsTheExpectedRelationship()
         {
             // Arrange
@@ -1329,26 +1229,29 @@
         [TestMethod]
         public void GetRegistration_TransientInstanceDecoratedWithSingletonDecorator_ContainsTheExpectedRelationship()
         {
+            var container = ContainerFactory.New();
+            
             // Arrange
-            var hybrid = Lifestyle.CreateHybrid(() => true, Lifestyle.Transient, Lifestyle.Singleton);
-
             var expectedRelationships = new[]
             {
                 new RelationshipInfo
                 {
-                    Lifestyle = hybrid,
+                    Lifestyle = container.Options.DefaultScopedLifestyle,
                     ImplementationType = typeof(RealCommandHandlerDecorator),
-                    Dependency = new DependencyInfo(typeof(ICommandHandler<RealCommand>), Lifestyle.Transient)
+                    Dependency = new DependencyInfo(
+                        typeof(ICommandHandler<RealCommand>),
+                        Lifestyle.Transient)
                 },
                 new RelationshipInfo
                 {
                     Lifestyle = Lifestyle.Singleton,
                     ImplementationType = typeof(RealCommandHandlerDecorator),
-                    Dependency = new DependencyInfo(typeof(ICommandHandler<RealCommand>), hybrid)
+                    Dependency = new DependencyInfo(
+                        typeof(ICommandHandler<RealCommand>),
+                        container.Options.DefaultScopedLifestyle)
                 },
             };
 
-            var container = ContainerFactory.New();
             container.Options.SuppressLifestyleMismatchVerification = true;
 
             // StubCommandHandler has no dependencies.
@@ -1359,7 +1262,7 @@
             container.RegisterDecorator(
                 typeof(ICommandHandler<>),
                 typeof(RealCommandHandlerDecorator),
-                hybrid);
+                container.Options.DefaultScopedLifestyle);
 
             // RealCommandHandlerDecorator only has ICommandHandler<RealCommand> as dependency.
             container.RegisterDecorator(
